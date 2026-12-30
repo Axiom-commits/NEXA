@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071426" />
+  <title>NEXA — Your AI Companion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="NEXA home"><span class="brand-mark">N</span><span>NEXA</span></a>
+      <div class="online"><span class="dot"></span><span id="connectionStatus">READY</span></div>
+      <button class="icon-button" id="settingsButton" aria-label="Settings" title="Settings">⚙</button>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="eyebrow">YOUR AI COMPANION</div>
+      <h1>Hello, I'm <span>NEXA.</span></h1>
+      <p class="subtitle">Here to listen, think and create with you.</p>
+      <div class="avatar-wrap">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <img class="avatar" src="assets/nexa-avatar.png" alt="NEXA, your AI companion" />
+        <div class="avatar-glow"></div>
+      </div>
+      <div class="status-line"><span class="pulse"></span><span id="listenStatus">I'm here. What shall we work on?</span></div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading"><div><span class="eyebrow">WORKSPACE</span><h2>What can I help you create?</h2></div></div>
+      <div class="quick-actions">
+        <button class="action-card" data-prompt="Help me build a website"><span>⌘</span><b>Websites</b><small>Plan and build a site</small></button>
+        <button class="action-card" data-prompt="Help me create an application"><span>▣</span><b>Applications</b><small>Design an app</small></button>
+        <button class="action-card" data-prompt="Help me create a game"><span>🎮</span><b>Games</b><small>Build a game idea</small></button>
+        <button class="action-card" data-prompt="Help me create a graphic design"><span>✦</span><b>Designs</b><small>Make creative work</small></button>
+      </div>
+    </section>
+
+    <section class="chat-panel" aria-label="Conversation">
+      <div class="chat-heading"><div><span class="eyebrow">CONVERSATION</span><h2>Talk to NEXA</h2></div><button id="clearButton" class="text-button">Clear chat</button></div>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="message nexa-message"><span class="speaker">NEXA</span><p>Hi! I'm ready when you are. Tell me what you'd like to make, and I'll guide you one step at a time.</p></div>
+      </div>
+      <form id="chatForm" class="composer">
+        <input id="messageInput" type="text" placeholder="Message NEXA..." autocomplete="off" aria-label="Message NEXA" />
+        <button type="button" id="micButton" class="mic-button" aria-label="Start voice input" title="Voice input">🎙</button>
+        <button type="submit" class="send-button" aria-label="Send message">➤</button>
+      </form>
+      <p class="disclaimer">Starter interface · Connect an AI service to enable real AI conversations.</p>
+    </section>
+
+    <footer> NEXA <span>•</span> You are in control.</footer>
+  </main>
+  <dialog id="settingsDialog">
+    <div class="dialog-head"><h2>NEXA settings</h2><button id="closeSettings" class="icon-button" aria-label="Close">✕</button></div>
+    <p>NEXA uses Basic independence: she waits for your instructions before taking action.</p>
+    <label class="setting-row"><span>Speak replies aloud</span><input id="voiceReplies" type="checkbox" checked /></label>
+    <p class="small-note">Voice features depend on browser support and may require an internet connection.</p>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
